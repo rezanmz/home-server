@@ -33,7 +33,7 @@ spec:
         - name: word-riot
           # Rooms live in process memory; a restart ends running games by
           # design, so the container is stateless and read-only.
-          image: ghcr.io/rezanmz/categories:main@sha256:7fcecf9c87a383bc6bec56e175a53be45ef818630d242ae78aceacfba00bdc47
+          image: ghcr.io/rezanmz/categories:main@sha256:8cb0acb32e27b1d304f0e6984af197b64415a3cc9a09ab72d79018ddcb6e27a3
           imagePullPolicy: IfNotPresent
           env:
             - {name: PORT, value: "3001"}
