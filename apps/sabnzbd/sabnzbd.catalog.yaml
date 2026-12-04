@@ -25,9 +25,14 @@ spec:
       mode: native
       reason: SABnzbd uses its native application authentication behind the LAN/WireGuard boundary.
   placement:
-    mode: floating
+    mode: raspberrypi
     manifest: apps/sabnzbd/deployment.yaml
-    reason: Its singleton pod owns a dedicated Gluetun network namespace and Proton WireGuard session.
+    reason: >-
+      The pod mounts the media-downloads NFS PV served by the Pi itself, so it
+      cannot run without the Pi on either node. Pinning states that truth
+      instead of letting its 528 MiB of requests drift onto the Beelink control
+      plane after each reboot and hold node memory requests at 77.9% against
+      the 75% alert floor.
   data:
     class: mixed
     protection: longhorn-b2
