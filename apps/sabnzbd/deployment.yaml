@@ -19,14 +19,18 @@ spec:
         home-server.reza.network/internal-client: "true"
     spec:
       automountServiceAccountToken: false
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              preference:
-                matchExpressions:
-                  - key: node-role.kubernetes.io/control-plane
-                    operator: DoesNotExist
+      # Pinned to the Pi for the same reason `apps/downloads/deployment.yaml`
+      # is: `media-downloads` is the nfs-media PV served by 192.168.1.2 (the Pi
+      # itself), so this pod cannot run without the Pi on either node. The
+      # former soft "prefer not control-plane" preference therefore bought no
+      # failover, only drift: the pod sat on the Pi through 2026-12-03 06:14Z,
+      # moved to Beelink after that day's 09:06Z reboot, and pushed Beelink to
+      # 77.9% of allocatable memory requests against the 75% floor of
+      # HomeServerNodeMemoryRequestBudgetHigh (firing since 09:59Z) while the
+      # Pi rested at 46.6%. This pod is 528 MiB of those requests, so pinning
+      # it leaves Beelink at 74.2% and the Pi at 49.8%.
+      nodeSelector:
+        kubernetes.io/hostname: raspberrypi
       securityContext:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
