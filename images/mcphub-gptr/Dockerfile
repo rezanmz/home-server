@@ -73,11 +73,11 @@ ARG AUDIOBOOKSHELF_MCP_AGENT_UTILITIES_VERSION=1.0.2
 ARG AUDIOBOOKSHELF_MCP_DOTENV_VERSION=1.2.3
 ARG ACTUAL_MCP_REVISION=9c64ad232448b47146a2e35f7ffaa6eefeb816bb
 # renovate: datasource=npm packageName=@actual-app/api versioning=semver
-ARG ACTUAL_API_VERSION=26.11.0
+ARG ACTUAL_API_VERSION=26.12.0
 # renovate: datasource=npm packageName=hono versioning=semver
-ARG ACTUAL_MCP_HONO_VERSION=4.13.14
+ARG ACTUAL_MCP_HONO_VERSION=4.13.23
 # renovate: datasource=npm packageName=@hono/node-server versioning=semver
-ARG ACTUAL_MCP_HONO_NODE_SERVER_VERSION=2.1.5
+ARG ACTUAL_MCP_HONO_NODE_SERVER_VERSION=2.1.11
 # renovate: datasource=npm packageName=fast-uri versioning=semver
 ARG ACTUAL_MCP_FAST_URI_VERSION=4.2.3
 # renovate: datasource=npm packageName=ip-address versioning=semver
@@ -125,12 +125,14 @@ ARG ACTUAL_MCP_BETTER_SQLITE_VERSION=12.11.1
 ARG ACTUAL_MCP_SDK_VERSION=1.32.1
 # renovate: datasource=npm packageName=proxy-addr versioning=semver
 ARG ACTUAL_MCP_PROXY_ADDR_VERSION=2.0.8
+# renovate: datasource=npm packageName=cross-spawn versioning=semver
+ARG ACTUAL_MCP_CROSS_SPAWN_VERSION=7.1.2
 
 LABEL org.opencontainers.image.title="MCPHub with reviewed MCP packages" \
       org.opencontainers.image.description="MCPHub plus pinned personal-assistant, podcast, media, home, and read-only operations MCP packages" \
       org.opencontainers.image.source="https://github.com/rezanmz/home-server" \
       org.opencontainers.image.licenses="Apache-2.0 AND MIT AND AGPL-3.0" \
-      org.opencontainers.image.version="${MCPHUB_VERSION}-assistant-suite-14" \
+      org.opencontainers.image.version="${MCPHUB_VERSION}-assistant-suite-15" \
       org.opencontainers.image.revision="${GPTR_MCP_REVISION}"
 
 USER 0:0
@@ -270,6 +272,7 @@ RUN apt-get update \
          "overrides.adm-zip=${ACTUAL_MCP_ADM_ZIP_VERSION}" \
          "overrides.better-sqlite3=${ACTUAL_MCP_BETTER_SQLITE_VERSION}" \
          "overrides.proxy-addr=${ACTUAL_MCP_PROXY_ADDR_VERSION}" \
+         "overrides.cross-spawn=${ACTUAL_MCP_CROSS_SPAWN_VERSION}" \
     && npm --prefix /opt/actual-mcp install --no-fund \
     && npm --prefix /opt/actual-mcp run build \
     && npm --prefix /opt/actual-mcp run test:unit \

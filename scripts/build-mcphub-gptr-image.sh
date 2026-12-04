@@ -11,9 +11,12 @@ readonly GCLOUD_MCP_VERSION="0.5.3"
 readonly MCP_ARR_VERSION="1.7.3"
 readonly NAVIDROME_MCP_VERSION="2.3.0"
 readonly AUDIOBOOKSHELF_MCP_VERSION="1.0.1"
+# Coupled to the actual-server release line; must equal the server tag
+# (scripts/ci/test_actual_coupling_contract.py enforces the Dockerfile ARG).
+readonly ACTUAL_API_VERSION="26.12.0"
 readonly IMAGE_NAMESPACE="${MCPHUB_IMAGE_NAMESPACE:-ghcr.io/rezanmz}"
 readonly IMAGE_NAME="mcphub-gptr"
-readonly IMAGE_TAG="${MCPHUB_VERSION}-${GPTR_MCP_SHORT_REVISION}-actual-${ACTUAL_MCP_SHORT_REVISION}-assistant-suite-14"
+readonly IMAGE_TAG="${MCPHUB_VERSION}-${GPTR_MCP_SHORT_REVISION}-actual-${ACTUAL_MCP_SHORT_REVISION}-assistant-suite-15"
 readonly BUILDER="${MCPHUB_BUILDX_BUILDER:-mcphub-gptr-builder}"
 readonly PLATFORMS="${MCPHUB_PLATFORMS:-linux/amd64,linux/arm64}"
 
@@ -31,6 +34,7 @@ docker buildx build \
   --file "$context/Dockerfile" \
   --tag "${IMAGE_NAMESPACE}/${IMAGE_NAME}:${IMAGE_TAG}" \
   --build-arg "MCPHUB_VERSION=${MCPHUB_VERSION}" \
+  --build-arg "ACTUAL_API_VERSION=${ACTUAL_API_VERSION}" \
   --label "org.opencontainers.image.source=https://github.com/rezanmz/home-server" \
   --provenance=mode=max \
   --sbom=true \

@@ -51,6 +51,25 @@ class ActualCouplingContractTests(unittest.TestCase):
         self.assertIsNotNone(match, "ACTUAL_API_VERSION is missing from the Dockerfile")
         self.assertEqual(match.group(1), server_version())
 
+    def test_mcphub_gptr_helper_forwards_coupled_api_version(self) -> None:
+        """The helper must forward ACTUAL_API_VERSION and agree with the ARG default.
+
+        Until 26.12.0 the helper passed only MCPHUB_VERSION, so editing the
+        Dockerfile ARG changed nothing about the published image while the tag
+        stayed the same -- installed content could move without the identity
+        moving. The build arg is now forwarded, so both declarations must agree.
+        """
+        helper = (REPO_ROOT / "scripts/build-mcphub-gptr-image.sh").read_text()
+        declared = re.search(r'readonly ACTUAL_API_VERSION="([^"]+)"', helper)
+        self.assertIsNotNone(declared, "ACTUAL_API_VERSION is missing from the helper")
+        self.assertEqual(declared.group(1), server_version())
+
+        self.assertIn(
+            '--build-arg "ACTUAL_API_VERSION=${ACTUAL_API_VERSION}"',
+            helper,
+            "the helper must forward ACTUAL_API_VERSION to docker buildx",
+        )
+
     def test_mcphub_gptr_suite_tag_matches_version_label(self) -> None:
         dockerfile = (REPO_ROOT / "images/mcphub-gptr/Dockerfile").read_text()
         helper = (REPO_ROOT / "scripts/build-mcphub-gptr-image.sh").read_text()

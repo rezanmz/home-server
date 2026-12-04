@@ -56,7 +56,7 @@ spec:
           # Extends the ordinary (not -full) MCPHub image with pinned, reviewed
           # MCP packages. Server registrations and all runtime settings remain
           # application-owned state in MCPHub's PostgreSQL database.
-          image: ghcr.io/rezanmz/mcphub-gptr:1.0.37-63884773685b-actual-9c64ad232448-assistant-suite-14@sha256:588c7abcd46b8673d59a5ebbeebbe3e2d97c84acb260ad7ea25c1c2a04459745
+          image: ghcr.io/rezanmz/mcphub-gptr:1.0.37-63884773685b-actual-9c64ad232448-assistant-suite-15@sha256:e332ddfc89cb25336b82ce726a1b3421b1e2684de2f4bcd5c7223496fd87f3df
           imagePullPolicy: IfNotPresent
           env:
             - name: HOME

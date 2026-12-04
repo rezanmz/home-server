@@ -212,3 +212,17 @@ index ddaeee3..33083b6 100644
  
      return successWithJson(structured);
    } catch (err) {
+diff --git a/src/actual-api.ts b/src/actual-api.ts
+index 3a56df4..09bdeda 100644
+--- a/src/actual-api.ts
++++ b/src/actual-api.ts
+@@ -328,5 +328,8 @@ export async function deleteTransaction(id: string): Promise<unknown> {
+ export async function runBankSync(accountId?: string): Promise<void> {
+   await initActualApi();
+   // API expects { accountId } object or undefined for all accounts
+-  return api.runBankSync(accountId ? { accountId } : undefined);
++  // @actual-app/api 26.11.0+ types this as Promise<SyncResponse> instead of
++  // Promise<void>. The payload is intentionally discarded here, so settle the
++  // promise and return void rather than widening this wrapper's signature.
++  await api.runBankSync(accountId ? { accountId } : undefined);
+ }
