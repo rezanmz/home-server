@@ -106,3 +106,21 @@ spec:
         - {port: 20002, protocol: UDP}
         - {port: 80, protocol: TCP}
         - {port: 9999, protocol: TCP}
+    # mDNS for the HomeKit Device integration. The Honeywell T6 Pro
+    # thermostat advertises _hap._tcp and must be discoverable before it can
+    # be paired. Scoped to the accessory's own address rather than the whole
+    # LAN so the TP-Link rule above stays protocol-scoped, and to the mDNS
+    # multicast group because a browse query is sent there while the reply
+    # arrives from the accessory's unicast address -- allowing only one of
+    # the two would silently break discovery.
+    - to:
+        - ipBlock:
+            cidr: 192.168.1.68/32
+      ports:
+        - {port: 5353, protocol: UDP}
+        - {port: 80, protocol: TCP}
+    - to:
+        - ipBlock:
+            cidr: 224.0.0.0/4
+      ports:
+        - {port: 5353, protocol: UDP}
