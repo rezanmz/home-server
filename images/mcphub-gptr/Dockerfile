@@ -122,7 +122,7 @@ ARG ACTUAL_MCP_BETTER_SQLITE_VERSION=12.11.1
 # `npm audit --omit=dev --audit-level=low` -> found 0 vulnerabilities,
 # tsc build clean, 165/165 unit tests passing.
 # renovate: datasource=npm packageName=@modelcontextprotocol/sdk versioning=semver
-ARG ACTUAL_MCP_SDK_VERSION=1.32.1
+ARG ACTUAL_MCP_SDK_VERSION=1.32.2
 # renovate: datasource=npm packageName=proxy-addr versioning=semver
 ARG ACTUAL_MCP_PROXY_ADDR_VERSION=2.0.8
 # renovate: datasource=npm packageName=cross-spawn versioning=semver
