@@ -274,7 +274,11 @@ spec:
               # limit below, not the request.
               memory: 256Mi
             limits:
-              cpu: 500m
+              # Raised from 500m on 2026-12-06: liveness-killed at 18:29Z with
+              # measured throttling of 1.00 in the kill window vs 0.03-0.15
+              # baseline; a throttled cgroup cannot finish pg_isready within
+              # the 5s probe timeout, so kubelet false-killed a healthy DB.
+              cpu: 1
               # Raised from 1Gi on 2026-11-13: the container was OOMKilled twice
               # (exit 137) while spiking to a 1023 MiB 14-day peak against a 1Gi
               # ceiling, on a saw-tooth that returns to a flat 263 MiB baseline
@@ -297,7 +301,7 @@ spec:
                 - -ec
                 - pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"
             periodSeconds: 10
-            timeoutSeconds: 5
+            timeoutSeconds: 10
             failureThreshold: 3
           livenessProbe:
             exec:
@@ -306,7 +310,7 @@ spec:
                 - -ec
                 - pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"
             periodSeconds: 30
-            timeoutSeconds: 5
+            timeoutSeconds: 10
             failureThreshold: 3
           securityContext:
             allowPrivilegeEscalation: false
