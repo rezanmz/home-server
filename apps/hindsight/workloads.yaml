@@ -249,10 +249,10 @@ spec:
           # shared_buffers was 128MB (the compiled default): the working set is
           # ~660MB (memory_links 385MB total, memory_units 210MB), so every
           # consolidation pass re-reads cold pages instead of hitting cache.
-          # -c outranks postgresql.conf and ALTER SYSTEM (PostgreSQL 19.1.4),
+          # -c outranks postgresql.conf and ALTER SYSTEM (PostgreSQL 16.15),
           # so this stays declarative in Git rather than a hand-edited file in
-          # the PVC. 512MB fits the 2Gi limit alongside the existing ~646Mi
-          # resident baseline; the memory request stays at 256Mi because
+          # the PVC. 512MB fits the 2Gi limit: cgroup memory measured 1054Mi
+          # at the time of writing; the memory request stays at 256Mi because
           # beelink's pod memory requests sit at 72% against a 75% floor.
           args: ["export PGDATA=/var/lib/postgresql/data/pgdata; exec docker-entrypoint.sh postgres -c shared_buffers=512MB"]
           imagePullPolicy: IfNotPresent
