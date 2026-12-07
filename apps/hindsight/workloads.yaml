@@ -246,7 +246,15 @@ spec:
         - name: postgresql
           image: pgvector/pgvector:pg16@sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f
           command: [sh, -ec]
-          args: ["export PGDATA=/var/lib/postgresql/data/pgdata; exec docker-entrypoint.sh postgres"]
+          # shared_buffers was 128MB (the compiled default): the working set is
+          # ~660MB (memory_links 385MB total, memory_units 210MB), so every
+          # consolidation pass re-reads cold pages instead of hitting cache.
+          # -c outranks postgresql.conf and ALTER SYSTEM (PostgreSQL 19.1.4),
+          # so this stays declarative in Git rather than a hand-edited file in
+          # the PVC. 512MB fits the 2Gi limit alongside the existing ~646Mi
+          # resident baseline; the memory request stays at 256Mi because
+          # beelink's pod memory requests sit at 72% against a 75% floor.
+          args: ["export PGDATA=/var/lib/postgresql/data/pgdata; exec docker-entrypoint.sh postgres -c shared_buffers=512MB"]
           imagePullPolicy: IfNotPresent
           env:
             - name: POSTGRES_DB
@@ -274,11 +282,22 @@ spec:
               # limit below, not the request.
               memory: 256Mi
             limits:
-              # Raised from 500m on 2026-12-06: liveness-killed at 18:29Z with
-              # measured throttling of 1.00 in the kill window vs 0.03-0.15
+              # Raised from 500m to 1 on 2026-12-06: liveness-killed at 18:29Z
+              # with measured throttling of 1.00 in the kill window vs 0.03-0.15
               # baseline; a throttled cgroup cannot finish pg_isready within
               # the 5s probe timeout, so kubelet false-killed a healthy DB.
-              cpu: 1
+              #
+              # Raised from 1 to 2 on 2026-12-07: same failure, one layer up.
+              # The graph grew, so each consolidation attempt now drives
+              # hindsight-postgresql from 0.03 to 0.81-0.85 cores and CFS
+              # throttling reaches 0.85 in the attempt window against a 1-core
+              # limit. A pinned backend makes the app's hard 10.0s
+              # LinkExpansion timeout expire, so background consolidation fails
+              # every ~30m42s with `RuntimeError: Failed to search memories
+              # (TimeoutError)` while plain recall still succeeds -- the timeout
+              # surfaces in the app, not as a database error. Same class of bug
+              # as PR #584; 1 core is no longer enough as the graph grew.
+              cpu: 2
               # Raised from 1Gi on 2026-11-13: the container was OOMKilled twice
               # (exit 137) while spiking to a 1023 MiB 14-day peak against a 1Gi
               # ceiling, on a saw-tooth that returns to a flat 263 MiB baseline
