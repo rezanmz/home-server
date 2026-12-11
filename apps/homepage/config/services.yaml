@@ -25,13 +25,7 @@
         description: True cost of wants against budget goals
         namespace: apps
         app: actual-horizon
-- Productivity:
-    - Vikunja:
-        icon: vikunja.png
-        href: https://tasks.reza.network/
-        description: Tasks and personal planning
-        namespace: apps
-        app: vikunja
+- Productivity: []
 - Media:
     - Jellyfin:
         icon: jellyfin.png

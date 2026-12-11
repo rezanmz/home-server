@@ -36,7 +36,7 @@ class ServiceCatalogTests(unittest.TestCase):
     def test_catalog_is_decentralized_and_versioned(self) -> None:
         self.assertFalse((REPO_ROOT / "catalog" / "services.yaml").exists())
         entries = service_catalog.services(self.catalog)
-        self.assertEqual(len(entries), 40)
+        self.assertEqual(len(entries), 39)
         sources = [entry["_source"] for entry in entries]
         self.assertEqual(len(sources), len(set(sources)))
         self.assertTrue(all(source.endswith(".catalog.yaml") for source in sources))
@@ -122,7 +122,6 @@ class ServiceCatalogTests(unittest.TestCase):
                 "headlamp.yaml",
                 "mcphub.yaml",
                 "open-webui.yaml",
-                "vikunja.yaml",
             ],
         )
         self.assertIn(
@@ -458,7 +457,6 @@ class ServiceCatalogTests(unittest.TestCase):
                 "AUTHENTIK_OIDC_HEADLAMP_CLIENT_SECRET",
                 "AUTHENTIK_OIDC_MCPHUB_CLIENT_SECRET",
                 "AUTHENTIK_OIDC_OPEN_WEBUI_CLIENT_SECRET",
-                "AUTHENTIK_OIDC_VIKUNJA_CLIENT_SECRET",
             ],
         )
 
@@ -498,7 +496,7 @@ class ServiceCatalogTests(unittest.TestCase):
             groups["AI & Data"],
             ["Open WebUI", "MCPHub", "9Router", "Shared Memory"],
         )
-        self.assertEqual(groups["Productivity"], ["Vikunja"])
+        self.assertEqual(groups["Productivity"], [])
         self.assertEqual(
             groups["Media"],
             [
