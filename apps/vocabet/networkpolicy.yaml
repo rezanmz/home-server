@@ -1,12 +1,12 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: word-riot
+  name: vocabet
   namespace: apps
 spec:
   podSelector:
     matchLabels:
-      app.kubernetes.io/name: word-riot
+      app.kubernetes.io/name: vocabet
   policyTypes:
     - Ingress
     - Egress
