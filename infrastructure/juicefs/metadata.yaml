@@ -69,7 +69,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: postgresql
-          image: docker.io/library/postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+          image: docker.io/library/postgres:17-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
