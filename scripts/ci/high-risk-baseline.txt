@@ -212,7 +212,7 @@ route-boundary|gateway.networking.k8s.io/v1/HTTPRoute|apps|maintainerr|spec/sha2
 route-boundary|gateway.networking.k8s.io/v1/HTTPRoute|apps|mcphub|spec/sha256/4c6cb8bde71d6bed19e47c796e5c2d0adc5148549b033e8bf847cf705a18d59e
 route-boundary|gateway.networking.k8s.io/v1/HTTPRoute|apps|open-webui|spec/sha256/afe398451d06cac342ca661dc578c7e9bf6cdb1dc6e10bfcf175999ce36e6dd4
 route-boundary|gateway.networking.k8s.io/v1/HTTPRoute|apps|seerr|spec/sha256/d0604b82cfffd6f87c188ac69da554a050ad03a35042f0a473918dae20941f38
-route-boundary|gateway.networking.k8s.io/v1/HTTPRoute|apps|vocabet|spec/sha256/2f58ad1417af0ae8aa0768798bbdb3c09a86784e3595cebd7caa8912d6e9a7ba
+route-boundary|gateway.networking.k8s.io/v1/HTTPRoute|apps|vocabet|spec/sha256/d54e3e61526d6cff6ae2b896525e6a3dfe7ead7fbe083d21db7ef7c5d4e0d9c0
 route-boundary|gateway.networking.k8s.io/v1/HTTPRoute|media|audiobookshelf|spec/sha256/9be2497d352f2f4fa032722a81ec64ff535be8738805732e80d2926d6dae99d7
 route-boundary|gateway.networking.k8s.io/v1/HTTPRoute|media|calibre-web|spec/sha256/d4b5c2cb40f15ebef544c2b9b81b351312fa0bbcf6d888e0184a940036c8228d
 route-boundary|gateway.networking.k8s.io/v1/HTTPRoute|media|jellyfin|spec/sha256/d35436acaa0c222cdff37baac0f4e770685af8c5d8e79555777d65820ab6c7fb

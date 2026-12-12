@@ -14,7 +14,7 @@ spec:
     icon: mdi-gamepad-variant
     description: One letter, one word each, then the room votes
   web:
-    hostname: vocabet.reza.network
+    hostname: vocabet.app
     route: apps/vocabet/route.yaml
     visibility: public
     dns:

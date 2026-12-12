@@ -322,6 +322,18 @@ def homepage_document(catalog: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+def catalog_domains(catalog: dict[str, Any]) -> list[str]:
+    domain = catalog.get("domain")
+    domains = [domain] if isinstance(domain, str) and domain else []
+    dns = catalog.get("dns")
+    extras = dns.get("extraDomains") if isinstance(dns, dict) else None
+    if isinstance(extras, list):
+        for item in extras:
+            if isinstance(item, str) and is_dns_name(item) and item not in domains:
+                domains.append(item)
+    return domains
+
+
 def dns_hostnames(catalog: dict[str, Any], key: str) -> list[str]:
     dns = catalog.get("dns")
     if not isinstance(dns, dict):
@@ -869,11 +881,12 @@ def validate_catalog_structure(catalog: dict[str, Any], errors: list[str]) -> No
             if len(groups) != len(raw_groups) or len(set(groups)) != len(groups):
                 errors.append("catalog.homepage.groups must contain unique strings")
 
+    managed_domains = catalog_domains(catalog)
     dns = require_mapping(catalog.get("dns"), "catalog.dns", errors)
     if dns is not None:
         reject_unknown(
             dns,
-            {"extraPublicNames", "splitHorizonAddress"},
+            {"extraDomains", "extraPublicNames", "splitHorizonAddress"},
             "catalog.dns",
             errors,
         )
@@ -889,19 +902,41 @@ def validate_catalog_structure(catalog: dict[str, Any], errors: list[str]) -> No
                 errors.append(
                     "catalog.dns.splitHorizonAddress must be an IP address"
                 )
+        extra_domains = dns.get("extraDomains")
+        if not isinstance(extra_domains, list) or not all(
+            isinstance(item, str) and item for item in extra_domains
+        ):
+            errors.append("catalog.dns.extraDomains must be a list of domains")
+            extra_domains = []
+        else:
+            for item in extra_domains:
+                if not is_dns_name(item):
+                    errors.append(
+                        "catalog.dns.extraDomains entries must be lowercase DNS "
+                        f"names: {item}"
+                    )
+                elif domain is not None and (
+                    item == domain or item.endswith(f".{domain}")
+                ):
+                    errors.append(
+                        "catalog.dns.extraDomains entries must be separate "
+                        f"domains, not inside {domain}: {item}"
+                    )
         extras = dns.get("extraPublicNames")
         if not isinstance(extras, list) or not all(
             isinstance(item, str) and item for item in extras
         ):
             errors.append("catalog.dns.extraPublicNames must be a list of hostnames")
-        elif domain is not None:
+        elif managed_domains:
             for item in extras:
-                if not is_dns_name(item) or not (
-                    item == domain or item.endswith(f".{domain}")
+                if not is_dns_name(item) or not any(
+                    item == managed or item.endswith(f".{managed}")
+                    for managed in managed_domains
                 ):
                     errors.append(
                         "catalog.dns.extraPublicNames entries must be valid names "
-                        f"at or below {domain}: {item}"
+                        f"under a managed domain ({', '.join(managed_domains)}): "
+                        f"{item}"
                     )
 
     authentik = require_mapping(
@@ -1110,8 +1145,14 @@ def validate_catalog_structure(catalog: dict[str, Any], errors: list[str]) -> No
                     errors.append(
                         f"{label}.web.hostname must be a lowercase DNS name"
                     )
-                elif domain is not None and not hostname.endswith(f".{domain}"):
-                    errors.append(f"{label}.web.hostname must be under {domain}")
+                elif managed_domains and not any(
+                    hostname == managed or hostname.endswith(f".{managed}")
+                    for managed in managed_domains
+                ):
+                    errors.append(
+                        f"{label}.web.hostname must be under a managed domain "
+                        f"({', '.join(managed_domains)}): {hostname}"
+                    )
 
             route_value = require_nonempty_string(
                 web.get("route"), f"{label}.web.route", errors
@@ -1781,7 +1822,7 @@ def validate_catalog_structure(catalog: dict[str, Any], errors: list[str]) -> No
 
 
 def rendered_routes(
-    path: Path, domain: str, errors: list[str]
+    path: Path, domains: list[str], errors: list[str]
 ) -> tuple[dict[str, dict[str, Any]], set[str]]:
     result: dict[str, dict[str, Any]] = {}
     try:
@@ -1828,7 +1869,10 @@ def rendered_routes(
                         paths.append(value)
             rules.append({"paths": paths, "filters": filters})
         for hostname in document.get("spec", {}).get("hostnames", []):
-            if not isinstance(hostname, str) or not hostname.endswith(f".{domain}"):
+            if not isinstance(hostname, str) or not any(
+                hostname == managed or hostname.endswith(f".{managed}")
+                for managed in domains
+            ):
                 continue
             if hostname in result:
                 errors.append(f"rendered cluster has duplicate HTTPRoute hostname {hostname}")
@@ -1843,10 +1887,8 @@ def rendered_routes(
 def validate_rendered_cluster(
     catalog: dict[str, Any], rendered_path: Path, errors: list[str]
 ) -> None:
-    domain = catalog.get("domain")
-    if not isinstance(domain, str) or not domain:
-        domain = "reza.network"
-    actual, ip_allowlists = rendered_routes(rendered_path, domain, errors)
+    domains = catalog_domains(catalog) or ["reza.network"]
+    actual, ip_allowlists = rendered_routes(rendered_path, domains, errors)
     expected: dict[str, dict[str, Any]] = {}
     for service in services(catalog):
         if not isinstance(service, dict) or not isinstance(service.get("web"), dict):

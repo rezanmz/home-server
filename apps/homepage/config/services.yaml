@@ -53,7 +53,7 @@
         app: audiobookshelf
     - VocaBet:
         icon: mdi-gamepad-variant
-        href: https://vocabet.reza.network/
+        href: https://vocabet.app/
         description: One letter, one word each, then the room votes
         namespace: apps
         app: vocabet

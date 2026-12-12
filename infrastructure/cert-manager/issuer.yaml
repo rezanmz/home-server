@@ -11,6 +11,7 @@ spec:
       - selector:
           dnsZones:
             - reza.network
+            - vocabet.app
         dns01:
           cloudflare:
             apiTokenSecretRef:

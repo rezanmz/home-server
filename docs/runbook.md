@@ -119,8 +119,10 @@ curl -fsS --resolve homepage.reza.network:443:192.168.1.240 \
   https://homepage.reza.network/ >/dev/null
 ```
 
-The `letsencrypt-production` ClusterIssuer uses Cloudflare DNS-01. The wildcard
-certificate is stored as `traefik/reza-network-tls` and renews automatically.
+The `letsencrypt-production` ClusterIssuer uses Cloudflare DNS-01. The
+certificate is stored as `traefik/reza-network-tls`; it covers `reza.network`,
+`*.reza.network`, and each additional managed domain (currently `vocabet.app`),
+and renews automatically.
 An HTTP 403 from an administrative hostname can be correct when the request
 does not originate from an allowed LAN or WireGuard range.
 Administrative allow-lists intentionally exclude the K3s node addresses `.2`

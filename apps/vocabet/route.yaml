@@ -8,7 +8,7 @@ spec:
     - name: home
       namespace: traefik
   hostnames:
-    - vocabet.reza.network
+    - vocabet.app
   rules:
     - filters:
         - type: ExtensionRef

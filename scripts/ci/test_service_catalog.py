@@ -556,7 +556,7 @@ class ServiceCatalogTests(unittest.TestCase):
         self.assertEqual(vocabet["name"], "VocaBet")
         self.assertEqual(vocabet["path"], "apps/vocabet")
         self.assertEqual(vocabet["workload"]["app"], "vocabet")
-        self.assertEqual(vocabet["web"]["hostname"], "vocabet.reza.network")
+        self.assertEqual(vocabet["web"]["hostname"], "vocabet.app")
         self.assertFalse((REPO_ROOT / "apps" / "word-riot").exists())
 
         for path in (
@@ -565,8 +565,36 @@ class ServiceCatalogTests(unittest.TestCase):
             REPO_ROOT / "apps" / "blocky" / "config.yml",
         ):
             text = path.read_text().lower()
+            self.assertIn("vocabet.app", text)
             self.assertNotIn("word-riot", text)
             self.assertNotIn("wordriot", text)
+
+    def test_web_hostname_outside_managed_domains_is_rejected(self) -> None:
+        catalog = copy.deepcopy(self.catalog)
+        service = next(
+            item for item in catalog["services"] if item["id"] == "vocabet"
+        )
+        service["web"]["hostname"] = "vocabet.example.net"
+        errors: list[str] = []
+        service_catalog.validate_catalog_structure(catalog, errors)
+        self.assertTrue(
+            any(
+                "web.hostname must be under a managed domain" in error
+                for error in errors
+            )
+        )
+
+    def test_extra_domains_must_be_separate_domains(self) -> None:
+        catalog = copy.deepcopy(self.catalog)
+        catalog["dns"]["extraDomains"] = ["apps.reza.network"]
+        errors: list[str] = []
+        service_catalog.validate_catalog_structure(catalog, errors)
+        self.assertTrue(
+            any(
+                "extraDomains entries must be separate domains" in error
+                for error in errors
+            )
+        )
 
     def test_unknown_nested_field_is_rejected(self) -> None:
         catalog = copy.deepcopy(self.catalog)

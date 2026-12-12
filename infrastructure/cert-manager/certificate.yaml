@@ -11,3 +11,4 @@ spec:
   dnsNames:
     - reza.network
     - "*.reza.network"
+    - vocabet.app
