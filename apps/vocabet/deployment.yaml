@@ -1,26 +1,26 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: word-riot
+  name: vocabet
   namespace: apps
   labels:
-    app.kubernetes.io/name: word-riot
+    app.kubernetes.io/name: vocabet
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app.kubernetes.io/name: word-riot
+      app.kubernetes.io/name: vocabet
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: word-riot
+        app.kubernetes.io/name: vocabet
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       imagePullSecrets:
-        - name: word-riot-ghcr-pull
+        - name: vocabet-ghcr-pull
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -30,10 +30,10 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: word-riot
+        - name: vocabet
           # Rooms live in process memory; a restart ends running games by
           # design, so the container is stateless and read-only.
-          image: ghcr.io/rezanmz/categories:main@sha256:8cb0acb32e27b1d304f0e6984af197b64415a3cc9a09ab72d79018ddcb6e27a3
+          image: ghcr.io/rezanmz/categories:main@sha256:b319db328735e543a216ee636a81f402e57254a9affc469e0dbe9191f2d9b132
           imagePullPolicy: IfNotPresent
           env:
             - {name: PORT, value: "3001"}

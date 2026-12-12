@@ -504,7 +504,7 @@ class ServiceCatalogTests(unittest.TestCase):
                 "Seerr",
                 "Navidrome",
                 "Audiobookshelf",
-                "Word riot",
+                "VocaBet",
                 "Calibre-Web",
             ],
         )
@@ -547,24 +547,26 @@ class ServiceCatalogTests(unittest.TestCase):
         ):
             self.assertNotIn("jellyseerr", path.read_text().lower())
 
-    def test_word_riot_identity_has_no_retired_vocabet_integration(self) -> None:
-        word_riot = next(
+    def test_vocabet_identity_has_no_retired_word_riot_integration(self) -> None:
+        vocabet = next(
             service
             for service in service_catalog.services(self.catalog)
-            if service["id"] == "word-riot"
+            if service["id"] == "vocabet"
         )
-        self.assertEqual(word_riot["name"], "Word riot")
-        self.assertEqual(word_riot["path"], "apps/word-riot")
-        self.assertEqual(word_riot["workload"]["app"], "word-riot")
-        self.assertEqual(word_riot["web"]["hostname"], "wordriot.reza.network")
-        self.assertFalse((REPO_ROOT / "apps" / "vocabet").exists())
+        self.assertEqual(vocabet["name"], "VocaBet")
+        self.assertEqual(vocabet["path"], "apps/vocabet")
+        self.assertEqual(vocabet["workload"]["app"], "vocabet")
+        self.assertEqual(vocabet["web"]["hostname"], "vocabet.reza.network")
+        self.assertFalse((REPO_ROOT / "apps" / "word-riot").exists())
 
         for path in (
             REPO_ROOT / "apps" / "homepage" / "config" / "services.yaml",
             REPO_ROOT / "apps" / "cloudflare-ddns" / "kustomization.yaml",
             REPO_ROOT / "apps" / "blocky" / "config.yml",
         ):
-            self.assertNotIn("vocabet", path.read_text().lower())
+            text = path.read_text().lower()
+            self.assertNotIn("word-riot", text)
+            self.assertNotIn("wordriot", text)
 
     def test_unknown_nested_field_is_rejected(self) -> None:
         catalog = copy.deepcopy(self.catalog)

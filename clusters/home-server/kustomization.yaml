@@ -19,7 +19,7 @@ resources:
   - ../../apps/actual-budget
   - ../../apps/finance-display
   - ../../apps/actual-horizon
-  - ../../apps/word-riot
+  - ../../apps/vocabet
   - ../../apps/cyd-ota
   - ../../apps/authentik
   - ../../apps/seerr
