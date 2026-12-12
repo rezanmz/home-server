@@ -197,7 +197,10 @@ Choose one of these deliberately:
   Do not expose the loopback service through an ordinary pod Service. Blocky
   and Kea deliberately have no HTTP route; do not add one merely for convenience.
 
-The wildcard certificate normally covers a new `*.reza.network` hostname.
+The wildcard certificate normally covers a new `*.reza.network` hostname. An
+additional managed domain such as `vocabet.app` is different: add it to
+`catalog.dns.extraDomains`, the Cloudflare zone scope of both API tokens, the
+`letsencrypt-production` solver's `dnsZones`, and the certificate's `dnsNames`.
 
 For a user-facing service, use Authentik through the application's built-in
 OIDC, OAuth2, or SAML support whenever that support exists. Do not install

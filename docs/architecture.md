@@ -470,7 +470,7 @@ and observability level. A build-time compiler generates the Homepage service
 list, Cloudflare DDNS and Blocky split-DNS regions, Authentik blueprints, and
 the Authentik worker secret-reference patch. CI compares those generated
 files, pinned placement manifests, supporting monitoring/storage files, and
-every rendered `*.reza.network` HTTPRoute. This is deliberately not a cluster
+every rendered HTTPRoute under a managed domain. This is deliberately not a cluster
 controller: service-specific runtime configuration remains in ordinary
 manifests and Flux does not gain another privileged reconciler.
 

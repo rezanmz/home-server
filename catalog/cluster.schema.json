@@ -27,7 +27,7 @@
         "dns": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["splitHorizonAddress", "extraPublicNames"],
+          "required": ["splitHorizonAddress", "extraPublicNames", "extraDomains"],
           "properties": {
             "splitHorizonAddress": {
               "type": "string",
@@ -40,6 +40,15 @@
               "type": "array",
               "uniqueItems": true,
               "items": {"type": "string", "minLength": 1}
+            },
+            "extraDomains": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "maxLength": 253,
+                "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+              }
             }
           }
         },

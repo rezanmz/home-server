@@ -47,9 +47,10 @@ Application settings remain owned by each application's persistent data. The
 boundary; the catalog must not be used to reintroduce application-database
 reconciliation.
 
-Cluster-wide facts live in `catalog/cluster.yaml`: the base domain, the
-split-DNS address, Homepage group order, and the Authentik provider-secret
-location. Service decisions never go into that file.
+Cluster-wide facts live in `catalog/cluster.yaml`: the base domain, any
+additional managed domains, the split-DNS address, Homepage group order, and
+the Authentik provider-secret location. Service decisions never go into that
+file.
 
 Every descriptor uses the versioned envelope
 `catalog.reza.network/v1alpha1`. The JSON Schema comment on its first line gives
@@ -170,6 +171,15 @@ homepage:
 - a `private` route may additionally declare `publicPaths`, an explicit list of
   exact path prefixes that are deliberately exempt from the allow-list while the
   rest of the hostname stays LAN/WireGuard-only.
+
+`catalog.dns.extraDomains` lists further DNS zones whose names are allowed as
+web hostnames or `extraPublicNames`. The primary `domain` remains the default
+for every service; a hostname belongs to the catalog only when it is at or
+below the primary domain or an entry in `extraDomains`. Adding a zone there is
+not sufficient by itself: the zone must also be in the Cloudflare API token
+scope, the cert-manager DNS-01 solver, and the gateway certificate, as
+described in the exposure workflow in
+[service operations](service-operations.md).
 
 `publicPaths` is for a hostname that serves two different trust levels at once —
 the usual case is an application whose API authenticates per-request with a key
