@@ -12,8 +12,8 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MAINTAINERR_IMAGE = (
-    "ghcr.io/maintainerr/maintainerr:3.32.0@"
-    "sha256:5dcd5bef9d49c614bb74453df3da198afc05a38d8e2cd96b3669bc2c76a94112"
+    "ghcr.io/maintainerr/maintainerr:3.34.0@"
+    "sha256:89dc965ed21a531b30580219ba3b9903bcc201427f8abf2efc5ff2b2ffec4e2f"
 )
 NGINX_IMAGE = (
     "nginx:1.31.11-alpine@"
