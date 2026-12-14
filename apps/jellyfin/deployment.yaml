@@ -76,7 +76,16 @@ spec:
           livenessProbe: {tcpSocket: {port: access-http}, periodSeconds: 30}
           resources:
             requests: {cpu: 10m, memory: 16Mi}
-            limits: {cpu: 100m, memory: 64Mi}
+            # 64Mi is the house default for an access proxy and is fine for
+            # JSON APIs, but this one fronts Jellyfin video: it buffers range
+            # responses for 4K/DV HDR10 playback. Measured 2026-12-14: the
+            # sidecar was OOMKilled (exit 137) repeatedly at 64Mi, and each
+            # kill flipped the pod NotReady and spawned a replacement, which
+            # is what produced the pod churn on this deployment. The
+            # jellyfin container itself was never OOMKilled (0 restarts
+            # against a 3Gi limit it never approached). 256Mi is 4x the old
+            # ceiling and still small next to the app container.
+            limits: {cpu: 100m, memory: 256Mi}
           securityContext:
             runAsNonRoot: true
             runAsUser: 101
