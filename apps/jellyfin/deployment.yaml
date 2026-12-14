@@ -101,7 +101,16 @@ spec:
         - name: config
           persistentVolumeClaim: {claimName: jellyfin-config}
         - name: cache
-          emptyDir: {sizeLimit: 20Gi}
+          # Transcode scratch. 20Gi was sized on the assumption of light
+          # transcoding, but this deployment direct-plays most content and
+          # TRANSCODES 4K Dolby Vision HDR10 releases, where /cache/transcodes
+          # reached 23Gi within ~4 minutes of playback. kubelet then evicted
+          # the pod ("Usage of EmptyDir volume cache exceeds the limit
+          # 20Gi"), the ReplicaSet replaced it, and the cycle repeated every
+          # few minutes -- the cause of this deployment's pod churn, and the
+          # interruption a viewer sees mid-film. Node has ~181Gi free, so 80Gi
+          # leaves ample headroom for every other workload on beelink.
+          emptyDir: {sizeLimit: 80Gi}
         - name: media
           persistentVolumeClaim: {claimName: media-library-juicefs}
         - name: proxy-config
