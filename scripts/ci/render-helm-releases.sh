@@ -188,7 +188,7 @@ extract_resource OCIRepository flux-system traefik "${traefik_source}"
 validate_release_reference "${traefik_release}" OCIRepository flux-system traefik
 traefik_chart="$(pull_oci_chart \
   "${traefik_source}" \
-  5d451e0649424df587c22257b3508b2e18670edabf5375cd8e054a81d2b468a7)"
+  2db6441a101ed141b67e6924a87da86bcfbbaa5bdc8849b9c33d81f3a1022dc8)"
 render_release "${traefik_release}" "${traefik_chart}"
 
 metallb_release="${tmp}/metallb-release.yaml"
