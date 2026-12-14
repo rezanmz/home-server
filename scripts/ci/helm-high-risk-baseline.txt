@@ -77,9 +77,9 @@ rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/ClusterRole|default|jui
 rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/ClusterRole|default|longhorn-role|rule/2/resource/secrets/verb/get/names/all
 rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/ClusterRole|default|longhorn-role|rule/2/resource/secrets/verb/list/names/all
 rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/ClusterRole|default|longhorn-role|rule/2/resource/secrets/verb/watch/names/all
-rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/ClusterRole|default|traefik-traefik|rule/3/resource/secrets/verb/get/names/all
-rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/ClusterRole|default|traefik-traefik|rule/3/resource/secrets/verb/list/names/all
-rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/ClusterRole|default|traefik-traefik|rule/3/resource/secrets/verb/watch/names/all
+rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/ClusterRole|default|traefik-traefik|rule/2/resource/secrets/verb/get/names/all
+rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/ClusterRole|default|traefik-traefik|rule/2/resource/secrets/verb/list/names/all
+rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/ClusterRole|default|traefik-traefik|rule/2/resource/secrets/verb/watch/names/all
 rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/Role|cert-manager|cert-manager-webhook:dynamic-serving|rule/0/resource/secrets/verb/get/names/cert-manager-webhook-ca
 rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/Role|cert-manager|cert-manager-webhook:dynamic-serving|rule/0/resource/secrets/verb/list/names/cert-manager-webhook-ca
 rbac-secret-or-token-access|rbac.authorization.k8s.io/v1/Role|cert-manager|cert-manager-webhook:dynamic-serving|rule/0/resource/secrets/verb/update/names/cert-manager-webhook-ca
