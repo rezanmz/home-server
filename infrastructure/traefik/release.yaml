@@ -21,8 +21,8 @@ spec:
       strategy: rollback
   values:
     image:
-      digest: sha256:8301d6f60957a422f98918aacf2b01482abde3e74ead3719aabdb7c64045fe28
-    versionOverride: v3.7.20
+      digest: sha256:bf60d74737622fa3afae634d6d438eb3504befd8c31ea0d89728455e66f57cc2
+    versionOverride: v3.7.22
     deployment:
       kind: DaemonSet
     # Traefik binds host ports 80/443 on every node, so a surge pod cannot be
