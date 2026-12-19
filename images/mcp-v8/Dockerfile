@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.25
-ARG DEBIAN_IMAGE=debian:trixie-slim@sha256:020c0d20b9880058cbe785a9db107156c3c75c2ac944a6aa7ab59f2add76a7bd
+ARG DEBIAN_IMAGE=debian:trixie-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747
 ARG MCP_V8_VERSION=0.18.1
 
 FROM ${DEBIAN_IMAGE} AS mcp-v8
