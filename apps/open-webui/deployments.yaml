@@ -298,7 +298,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: search-provider-proxy
-          image: searxng/searxng:2026.12.12-24d2ed53d@sha256:2c7656ab9a5f6d50783c9345174d126c070de859ac784045b603b90db7effcd0
+          image: searxng/searxng:2026.12.16-8394d4f5b@sha256:dd79ab04f65f3a68b5fcf5530b6fb51958b2e1e965c9e771318571e600fcd5f2
           imagePullPolicy: IfNotPresent
           command: [python, /provider/search-provider-proxy.py]
           env:
@@ -353,7 +353,7 @@ spec:
             - name: provider-tmp
               mountPath: /tmp
         - name: searxng-free-engines
-          image: searxng/searxng:2026.12.12-24d2ed53d@sha256:2c7656ab9a5f6d50783c9345174d126c070de859ac784045b603b90db7effcd0
+          image: searxng/searxng:2026.12.16-8394d4f5b@sha256:dd79ab04f65f3a68b5fcf5530b6fb51958b2e1e965c9e771318571e600fcd5f2
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ
