@@ -176,7 +176,7 @@ validate_release_reference \
   "${cert_manager_release}" OCIRepository flux-system cert-manager
 cert_manager_chart="$(pull_oci_chart \
   "${cert_manager_source}" \
-  9ec67938b2981d8b333af61b3fcf53e26b4f6f5deb7ccda3de4ea116bb373a17)"
+  5c5c7bc9ef81192ea5b4e3f32cf5d1524557d39c26b86ef4f3ebd96429750ae2)"
 render_release \
   "${cert_manager_release}" \
   "${cert_manager_chart}"
