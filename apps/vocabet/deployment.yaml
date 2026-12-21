@@ -33,7 +33,7 @@ spec:
         - name: vocabet
           # Rooms live in process memory; a restart ends running games by
           # design, so the container is stateless and read-only.
-          image: ghcr.io/rezanmz/categories:main@sha256:beca5224b61e9556986556471e3370254b875c1d5f7764084b7691e3b80d8b57
+          image: ghcr.io/rezanmz/categories:main@sha256:c86e66265610fca1b213f1f927b421e2c98d2989946f8670ea1b28cc4797a4ce
           imagePullPolicy: IfNotPresent
           env:
             - {name: PORT, value: "3001"}
