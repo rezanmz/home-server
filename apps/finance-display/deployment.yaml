@@ -31,7 +31,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: finance-display
-          image: ghcr.io/rezanmz/finance-display:0.3.6@sha256:5570c37cedbe34a2f5b7e0ba689688942313a4bba97f18bed6c4e4b29b2ecba3
+          image: ghcr.io/rezanmz/finance-display:0.3.6@sha256:91d96dcf55387fe5283c41492cfa95066cd73760445da85fd9be3d0297d0af4a
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
