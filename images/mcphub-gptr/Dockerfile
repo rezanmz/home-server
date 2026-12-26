@@ -77,7 +77,7 @@ ARG ACTUAL_API_VERSION=26.12.0
 # renovate: datasource=npm packageName=hono versioning=semver
 ARG ACTUAL_MCP_HONO_VERSION=4.13.23
 # renovate: datasource=npm packageName=@hono/node-server versioning=semver
-ARG ACTUAL_MCP_HONO_NODE_SERVER_VERSION=2.1.11
+ARG ACTUAL_MCP_HONO_NODE_SERVER_VERSION=2.2.0
 # renovate: datasource=npm packageName=fast-uri versioning=semver
 ARG ACTUAL_MCP_FAST_URI_VERSION=4.2.3
 # renovate: datasource=npm packageName=ip-address versioning=semver
