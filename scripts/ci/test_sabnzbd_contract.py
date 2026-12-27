@@ -11,8 +11,8 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SABNZBD_IMAGE = (
-    "lscr.io/linuxserver/sabnzbd:5.2.0-ls288@"
-    "sha256:21977cca8cc4a4ff31b0c0ae1469bc31d2c3b4265f9a9ad74186e40c8efde850"
+    "lscr.io/linuxserver/sabnzbd:5.2.0-ls289@"
+    "sha256:361b58afad0cd626c467b70ee96380e8d06b7770146d5013271245fa3cc9590a"
 )
 GLUETUN_IMAGE = (
     "qmcgaw/gluetun:v3.41.3@"
