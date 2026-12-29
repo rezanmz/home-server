@@ -15,8 +15,8 @@ SABNZBD_IMAGE = (
     "sha256:361b58afad0cd626c467b70ee96380e8d06b7770146d5013271245fa3cc9590a"
 )
 GLUETUN_IMAGE = (
-    "qmcgaw/gluetun:v3.41.3@"
-    "sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027"
+    "qmcgaw/gluetun:v3.41.4@"
+    "sha256:b395fc6795b153dbbbee49e30a44b3684dc111e924d4ccdf0b48d9c42a40a3f6"
 )
 BUSYBOX_IMAGE = (
     "busybox:1.38.0@"
