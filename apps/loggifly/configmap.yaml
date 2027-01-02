@@ -57,6 +57,13 @@ data:
             # Mount and scheduling races while volumes re-attach after a reboot.
             - reason: FailedMount
             - reason: FailedScheduling
+            # Longhorn's node monitor re-reports Kubernetes node conditions as a
+            # Warning whose reason is literally Ready ("Kubernetes node <name>
+            # not ready: NodeStatusUnknown"), so every scheduled 04:05/04:15
+            # reboot pages Telegram. A node that stays down is caught by the
+            # node-level alerts, same as NodeNotReady above.
+            - reason: Ready
+              kind: Node
             # Longhorn replica churn during those same re-attach windows; the
             # sustained volume-degraded and engine-faulted alerts still fire.
             - reason: FailedSnapshotPurge
