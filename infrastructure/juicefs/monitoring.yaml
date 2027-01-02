@@ -62,7 +62,18 @@ spec:
             summary: JuiceFS CSI mount operations are failing
             description: The CSI driver reported {{ $value | printf "%.0f" }} volume errors in ten minutes.
         - alert: JuiceFSMetadataDatabaseDown
-          expr: absent(pg_up{namespace="juicefs-system"}) or max(pg_up{namespace="juicefs-system"}) == 0
+          # Both nodes reboot on a schedule (04:05 beelink / 04:15 pi,
+          # America/Toronto) and the metadata Postgres runs on one of them, so
+          # pg_up legitimately drops out for a few minutes every night. The
+          # evaluation clock is UTC and 04:00-05:00 ET is 08:00 UTC (EDT) or
+          # 09:00 UTC (EST), so the suppression window 08:00-10:00 UTC covers
+          # both DST variants; any outage that outlives the window still fires.
+          expr: |
+            (
+              absent(pg_up{namespace="juicefs-system"})
+              or max(pg_up{namespace="juicefs-system"}) == 0
+            )
+            and on() ((hour() < 8) or (hour() >= 10))
           for: 2m
           labels: {severity: critical}
           annotations:
