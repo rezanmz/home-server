@@ -88,7 +88,7 @@ spec:
             - {name: dev-net-tun, mountPath: /dev/net/tun}
             - {name: gluetun-state, mountPath: /gluetun}
         - name: prepare-sabnzbd-run
-          image: busybox:1.38.0@sha256:fd7dc98638c8e305f4dc34e979f1c0fdfdcaeb0fbf8fcff77ae834b6da3d7e6e
+          image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
           command: [chown, "1000:1000", /run]
           securityContext:
             allowPrivilegeEscalation: false
@@ -144,7 +144,7 @@ spec:
             - {name: tmp, mountPath: /tmp}
             - {name: run, mountPath: /run}
         - name: sabnzbd-access-proxy
-          image: nginx:1.31.11-alpine@sha256:05bbdd396baa23e1a0d84ea5d8794b5fc2ff3f1039570159041fd859d7fec96e
+          image: nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
           imagePullPolicy: IfNotPresent
           command: [nginx, -g, "daemon off;"]
           ports:

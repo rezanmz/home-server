@@ -27,7 +27,7 @@ spec:
       repository: docker.io/juicedata/juicefs-csi-driver
       tag: v0.33.1@sha256:103ac60b6b9c6de2d2a2ced95afc2b8c092b3a2004670bbfaed1e8e2c8047ceb
     defaultMountImage:
-      ce: docker.io/juicedata/mount:ce-v1.4.2@sha256:4177c77bc873898127debf45786515b78c79bee18fed378d276fb221baa85640
+      ce: docker.io/juicedata/mount:ce-v1.4.2@sha256:24ad73cf5ecdc19b6c84378111368320c8601ac3dec0a39f63d1fc4caf890c3a
     sidecars:
       livenessProbeImage:
         repository: registry.k8s.io/sig-storage/livenessprobe
@@ -78,7 +78,7 @@ spec:
         - pvcSelector:
             matchLabels:
               storage.reza.network/juicefs-media: "true"
-          ceMountImage: docker.io/juicedata/mount:ce-v1.4.2@sha256:4177c77bc873898127debf45786515b78c79bee18fed378d276fb221baa85640
+          ceMountImage: docker.io/juicedata/mount:ce-v1.4.2@sha256:24ad73cf5ecdc19b6c84378111368320c8601ac3dec0a39f63d1fc4caf890c3a
           labels:
             observability.reza.network/scrape: juicefs-client
           resources:
