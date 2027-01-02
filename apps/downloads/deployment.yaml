@@ -481,7 +481,7 @@ spec:
             exec: {command: [curl, -fsS, http://127.0.0.1:8989/ping]}
             periodSeconds: 10
             timeoutSeconds: 5
-            failureThreshold: 12
+            failureThreshold: 60
           readinessProbe:
             exec: {command: [curl, -fsS, http://127.0.0.1:8989/ping]}
             periodSeconds: 10
@@ -494,7 +494,7 @@ spec:
             failureThreshold: 3
           resources:
             requests: {cpu: 25m, memory: 256Mi}
-            limits: {cpu: 500m, memory: 512Mi}
+            limits: {cpu: 2000m, memory: 1Gi}
           securityContext: {allowPrivilegeEscalation: false}
           volumeMounts:
             - {name: sonarr-config, mountPath: /config}
